@@ -1,0 +1,21 @@
+Analyzing personal_finance...                                   
+
+  error • Expected an identifier • lib/features/auth/auth_provider.dart:63:27 • missing_identifier
+warning • Unused import: 'package:intl/intl.dart' • lib/features/goals/goals_screen.dart:3:8 • unused_import
+   info • Unnecessary use of 'toList' in a spread • lib/features/goals/goals_screen.dart:98:12 • unnecessary_to_list_in_spreads
+   info • Statements in an if should be enclosed in a block • lib/features/insights/insights_screen.dart:141:45 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/features/insights/insights_screen.dart:142:85 • curly_braces_in_flow_control_structures
+   info • Statements in a for should be enclosed in a block • lib/features/insights/insights_screen.dart:216:34 • curly_braces_in_flow_control_structures
+  error • The argument type 'UserProfile?' can't be assigned to the parameter type 'UserProfile'.  • lib/features/settings/settings_screen.dart:41:57 • argument_type_not_assignable
+   info • Use 'const' with the constructor to improve performance • lib/features/settings/settings_screen.dart:109:27 • prefer_const_constructors
+warning • The receiver can't be null, so the null-aware operator '?.' is unnecessary • lib/features/settings/settings_screen.dart:209:33 • invalid_null_aware_operator
+warning • The operand can't be null, so the condition is always 'true' • lib/features/settings/settings_screen.dart:225:24 • unnecessary_null_comparison
+warning • Unused import: 'package:personal_finance/core/constants/app_constants.dart' • lib/features/transactions/add_transaction_screen.dart:6:8 • unused_import
+warning • Unused import: 'package:personal_finance/core/constants/app_constants.dart' • lib/features/transactions/history_screen.dart:5:8 • unused_import
+  error • The named parameter 'id' isn't defined • lib/features/transactions/transaction_repository.dart:23:40 • undefined_named_parameter
+warning • Unused import: 'package:shared_preferences/shared_preferences.dart' • lib/main.dart:3:8 • unused_import
+warning • Unused import: 'package:personal_finance/features/onboarding/onboarding_screen.dart' • lib/main.dart:6:8 • unused_import
+warning • Unused import: 'package:personal_finance/core/widgets/main_shell.dart' • lib/main.dart:7:8 • unused_import
+warning • Duplicate import • lib/main.dart:11:8 • duplicate_import
+warning • Unused import: 'package:flutter/material.dart' • test/widget_test.dart:8:8 • unused_import
+
