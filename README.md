@@ -78,7 +78,7 @@ users/{uid}/
 ### 1 — Clone the repo
 
 ```bash
-git clone https://github.com/your-username/personal_finance.git
+git clone https://github.com/AduSaater/personal-finance.git
 cd personal_finance
 ```
 
