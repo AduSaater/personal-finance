@@ -1,4 +1,4 @@
-# 💰 Personal Finance Companion
+# 💰 Personal Finance
 
 A modern, cloud-powered personal finance app built with **Flutter** and **Firebase**. Track your income and expenses, set savings goals, visualise spending trends, and take control of your financial life — all synced in real time across devices.
 

@@ -1,6 +1,6 @@
 {
-    "name": "personal_finance",
-    "short_name": "personal_finance",
+    "name": "Personal Finance",
+    "short_name": "Personal Finance",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
