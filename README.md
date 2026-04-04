@@ -224,18 +224,3 @@ flutter run
 - The `firebase_options.dart` file contains **non-secret** Firebase project identifiers (API keys for Firebase are safe to include in client apps as per [Firebase documentation](https://firebase.google.com/docs/projects/api-keys)).
 
 ---
-
-## 🗺️ Roadmap (Future Work)
-
-- [ ] Push notifications for daily spending reminders
-- [ ] Export transactions to CSV
-- [ ] Budget categories with monthly limits
-- [ ] Google / Apple Sign-In
-- [ ] Biometric app lock
-- [ ] Multi-currency with live exchange rates
-
----
-
-## 📄 License
-
-This project is for personal and educational use. See `LICENSE` for details.

@@ -49,7 +49,7 @@ final dashboardDataProvider = Provider<AsyncValue<DashboardData>>((ref) {
     }
 
     final totalBalance = (user?.startingBalance ?? 0) + totalIncome - totalExpense;
-    final streak = _calculateStreak(transactions);
+    final streak = _calculateStreak(transactions, user?.dailySpendingLimit ?? 0);
 
     return DashboardData(
       totalIncome: totalIncome,
@@ -62,26 +62,42 @@ final dashboardDataProvider = Provider<AsyncValue<DashboardData>>((ref) {
   });
 });
 
-int _calculateStreak(List<Transaction> transactions) {
-  if (transactions.isEmpty) return 0;
+int _calculateStreak(List<Transaction> transactions, double limit) {
+  if (transactions.isEmpty || limit <= 0) return 0;
   
   final now = DateTime.now();
   final today = DateTime(now.year, now.month, now.day);
-  final Set<DateTime> expenseDates = {};
   
+  // Group only expenses by day
+  final Map<DateTime, double> dailyExpenses = {};
   for (var tx in transactions) {
     if (tx.type == TransactionType.expense) {
-      expenseDates.add(DateTime(tx.date.year, tx.date.month, tx.date.day));
+      final date = DateTime(tx.date.year, tx.date.month, tx.date.day);
+      dailyExpenses[date] = (dailyExpenses[date] ?? 0) + tx.amount;
     }
   }
 
   int streak = 0;
   DateTime currentCheck = today;
 
-  while (!expenseDates.contains(currentCheck)) {
-    streak++;
-    currentCheck = currentCheck.subtract(const Duration(days: 1));
-    if (streak > 30) break; 
+  // Streak logic: Count consecutive days (starting today) where spending was <= limit
+  // Note: We include today as long as the user is currently under the limit.
+  while (true) {
+    final dailySpent = dailyExpenses[currentCheck] ?? 0;
+    if (dailySpent <= limit) {
+      // If we have no transactions for a very old date, we don't count it as a "streak"
+      // unless there was at least one transaction on or before that date.
+      // However, for simplicity in a personal finance app, we usually count "empty" days as "under budget"
+      // as long as the user has actually started using the app.
+      streak++;
+      currentCheck = currentCheck.subtract(const Duration(days: 1));
+    } else {
+      // User went over budget on this day
+      break;
+    }
+    
+    // Safety break to prevent infinite loops (max 1 year streak check)
+    if (streak > 365) break;
   }
 
   return streak;

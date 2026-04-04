@@ -7,6 +7,7 @@ class ChallengeSection extends StatelessWidget {
   final double limit;
   final int streak;
   final String symbol;
+  final VoidCallback? onTap;
 
   const ChallengeSection({
     super.key,
@@ -14,6 +15,7 @@ class ChallengeSection extends StatelessWidget {
     required this.limit,
     required this.streak,
     required this.symbol,
+    this.onTap,
   });
 
   @override
@@ -21,53 +23,68 @@ class ChallengeSection extends StatelessWidget {
     final percentage = (todaySpending / limit).clamp(0.0, 1.0);
     final isOverLimit = todaySpending > limit;
 
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [AppTheme.primaryColor.withOpacity(0.05), AppTheme.primaryColor.withOpacity(0.1)],
-        ),
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: AppTheme.primaryColor.withOpacity(0.1)),
-      ),
-      child: Row(
-        children: [
-          Stack(
-            alignment: Alignment.center,
+        splashColor: AppTheme.primaryColor.withOpacity(0.1),
+        highlightColor: AppTheme.primaryColor.withOpacity(0.05),
+        child: Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [AppTheme.primaryColor.withOpacity(0.05), AppTheme.primaryColor.withOpacity(0.1)],
+            ),
+            borderRadius: BorderRadius.circular(28),
+            border: Border.all(color: AppTheme.primaryColor.withOpacity(0.1)),
+          ),
+          child: Row(
             children: [
-              SizedBox(
-                width: 70,
-                height: 70,
-                child: CircularProgressIndicator(
-                  value: percentage,
-                  strokeWidth: 8,
-                  backgroundColor: AppTheme.primaryColor.withOpacity(0.1),
-                  valueColor: AlwaysStoppedAnimation(isOverLimit ? AppTheme.accentColor : AppTheme.primaryColor),
-                  strokeCap: StrokeCap.round,
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  SizedBox(
+                    width: 70,
+                    height: 70,
+                    child: CircularProgressIndicator(
+                      value: percentage,
+                      strokeWidth: 8,
+                      backgroundColor: AppTheme.primaryColor.withOpacity(0.1),
+                      valueColor: AlwaysStoppedAnimation(isOverLimit ? AppTheme.accentColor : AppTheme.primaryColor),
+                      strokeCap: StrokeCap.round,
+                    ),
+                  ),
+                  Text(
+                    '${(percentage * 100).toStringAsFixed(0)}%',
+                    style: TextStyle(fontWeight: FontWeight.bold, color: isOverLimit ? AppTheme.accentColor : AppTheme.primaryColor),
+                  ),
+                ],
+              ),
+              const SizedBox(width: 20),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Text('Daily Budget', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: AppTheme.getBodyColor(context))),
+                        const SizedBox(width: 6),
+                        Icon(Icons.add_circle_outline_rounded, size: 14, color: AppTheme.primaryColor.withOpacity(0.6)),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      isOverLimit ? 'Budget exceeded!' : 'You have $symbol${(limit - todaySpending).toStringAsFixed(0)} left today',
+                      style: TextStyle(color: isOverLimit ? AppTheme.accentColor : AppTheme.getMutedColor(context), fontSize: 13),
+                    ),
+                  ],
                 ),
               ),
-              Text(
-                '${(percentage * 100).toStringAsFixed(0)}%',
-                style: TextStyle(fontWeight: FontWeight.bold, color: isOverLimit ? AppTheme.accentColor : AppTheme.primaryColor),
-              ),
+              _buildStreakBadge(streak),
             ],
           ),
-          const SizedBox(width: 20),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Daily Budget', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: AppTheme.getBodyColor(context))),
-                const SizedBox(height: 4),
-                Text(
-                  isOverLimit ? 'Budget exceeded!' : 'You have $symbol${(limit - todaySpending).toStringAsFixed(0)} left today',
-                  style: TextStyle(color: isOverLimit ? AppTheme.accentColor : AppTheme.getMutedColor(context), fontSize: 13),
-                ),
-              ],
-            ),
-          ),
-          _buildStreakBadge(streak),
-        ],
+        ),
       ),
     ).animate().fadeIn().slideX(begin: 0.1);
   }

@@ -18,6 +18,9 @@ import 'package:personal_finance/features/insights/insights_screen.dart';
 import 'package:personal_finance/features/goals/goals_screen.dart';
 import 'package:personal_finance/features/goals/goal_repository.dart';
 import 'package:personal_finance/features/auth/auth_provider.dart';
+import 'package:personal_finance/models/transaction_enums.dart';
+import 'package:personal_finance/models/transaction_model.dart';
+import 'package:personal_finance/core/widgets/dashboard/quick_spend_dialog.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -61,6 +64,7 @@ class DashboardScreen extends ConsumerWidget {
                           limit: user!.dailySpendingLimit!,
                           streak: data.streak,
                           symbol: currencySymbol,
+                          onTap: () => _showQuickSpendDialog(context, ref, currencySymbol),
                         ),
                       ],
                       const SizedBox(height: 32),
@@ -172,6 +176,27 @@ class DashboardScreen extends ConsumerWidget {
             style: TextStyle(color: AppTheme.getMutedColor(context), fontWeight: FontWeight.w500),
           ),
         ],
+      ),
+    );
+  }
+
+  void _showQuickSpendDialog(BuildContext context, WidgetRef ref, String symbol) {
+    showDialog(
+      context: context,
+      builder: (context) => QuickSpendDialog(
+        symbol: symbol,
+        onSave: (amount) async {
+          final repo = ref.read(transactionRepositoryProvider);
+          final tx = Transaction(
+            id: '',
+            amount: amount,
+            type: TransactionType.expense,
+            category: TransactionCategory.food, // Default for quick entry
+            date: DateTime.now(),
+            note: 'Daily Spend',
+          );
+          await repo.addTransaction(tx);
+        },
       ),
     );
   }
